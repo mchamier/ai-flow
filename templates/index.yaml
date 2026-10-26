@@ -1,0 +1,34 @@
+# Machine router for domain cards. Copy to {context.index}.
+# path_globs → owning domain → default skill.
+
+version: 1
+domains:
+  process:
+    card: process.md
+    default_skill: process
+  requirements:
+    card: requirements.md
+    default_skill: requirements
+  architecture:
+    card: architecture.md
+    default_skill: architecture
+  design:
+    card: design.md
+    default_skill: design
+  implementation:
+    card: implementation.md
+    default_skill: implementation
+
+path_globs:
+  - glob: "docs/architecture/req/**"
+    domain: requirements
+  - glob: "docs/architecture/ARCHITECTURE.md"
+    domain: architecture
+  - glob: "docs/architecture/design/**"
+    domain: design
+  - glob: "docs/architecture/decisions/**"
+    domain: process
+  - glob: "src/**"
+    domain: implementation
+  - glob: "tests/**"
+    domain: implementation

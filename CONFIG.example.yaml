@@ -1,0 +1,67 @@
+# Copy to the consuming repository root as `ai-config.yaml` and fill real values.
+# Skills Must Stop (environment-blocked, next_owner: user) if this file is missing.
+# Example values are not live paths. Values still in <...> form count as unset.
+
+repo_name: example-repo
+language: en  # repo docs and agent-generated artifacts
+
+playbook: .general_ai/PLAYBOOK.md  # or a repo-local copy
+kit_root: .general_ai              # where this kit lives relative to repo root
+
+docs:
+  requirements: docs/architecture/req/REQUIREMENTS.md
+  requirements_dir: docs/architecture/req
+  architecture: docs/architecture/ARCHITECTURE.md
+  design: docs/architecture/design/DESIGN.md
+  design_dir: docs/architecture/design
+  schema: docs/SCHEMA.md  # interface and data contracts: API schema, data model, message formats
+  decisions: docs/architecture/decisions
+  decisions_readme: docs/architecture/decisions/README.md
+  decisions_todo: docs/architecture/decisions/TODO.md
+  adr_dir: docs/architecture/decisions/adr
+  proposals_dir: docs/architecture/decisions/adr/proposals
+  stories: docs/architecture/decisions/stories
+  stories_readme: docs/architecture/decisions/stories/README.md
+  documentation: docs/DOCUMENTATION.md
+  portfolio: CONTEXT.md
+  plans: .plans  # optional; numbered change plans written by plan-change-steps
+
+context:
+  dir: docs/internal/context
+  index: docs/internal/context/index.yaml
+  process_card: docs/internal/context/process.md
+  history: docs/internal/context/history.md
+  human_guides: docs/internal
+
+requirement_ids:
+  global: "REQ-[0-9]{3,}"
+  interface: "IF-[A-Z0-9]+-[0-9]{3,}"
+
+tracker:
+  kind: jira  # jira | github | gitlab | none
+  story_type: Story
+  task_type: Task
+  epic_type: Epic  # optional; without a native Epic type use a parent issue type or a label
+  story_id_pattern: "[A-Z]+-[0-9]+"  # Jira-style keys; GitHub / GitLab issues: "#[0-9]+"
+  draft_prefix: DRAFT
+  require_parent_epic: true
+
+gates:
+  precommit: []  # shell commands run from the repo root; fail closed if empty and the slice requires a gate
+  # Examples (keep what your stack uses):
+  # - npm test
+  # - pytest -q
+  # - cargo test
+  # - go test ./...
+  # - mvn -q verify
+  # - make check
+
+models:  # agent-specific slugs; a missing or <...> class falls back to `default` (PLAYBOOK §2.1)
+  default: "<fast-coding-model>"
+  planning: "<strong-reasoning-model>"
+  requirements: "<strong-reasoning-model>"
+  hard_coding: "<strongest-coding-model>"
+  review_skeptic: "<model-a>"
+  review_domain: "<model-b-other-family>"
+  review_specialist: "<model-c>"
+  allowlist: []  # every slug used above Must be listed here

@@ -1,0 +1,13 @@
+route:
+  repo: "<from ai-config.yaml repo_name>"
+  domain: "<from context index>"
+  skill: "<atomic skill name from kit_root/skills>"
+  model: "<slug for the task's model class: PLAYBOOK §2.1 or models.*>"
+  inspect: "<context.dir>/<domain>.md"
+  budget:
+    - "<context.index>"
+    - "<context.dir>/<domain>.md"
+    - "<kit_root>/skills/<skill>/SKILL.md"
+  open_questions: []
+  completion_target: step_complete  # or slice_complete
+  must_not_claim_reviewed: true
