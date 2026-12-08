@@ -56,11 +56,3 @@ Orchestrator: [`skills/process/SKILL.md`](skills/process/SKILL.md).
 
 See [`templates/pressure-scenarios.md`](templates/pressure-scenarios.md).
 
----
-
-## Po polsku (adopcja)
-
-Skopiuj kit do repo, wypełnij `ai-config.yaml` ścieżkami, trackerem, modelami i bramkami
-**tego** repo, a potem podepnij symlinki discovery. Bez `ai-config.yaml` agent ma się
-zatrzymać, a nie zgadywać ścieżek z przykładu. Jeśli repo ma własny pack procesu, to on
-ma pierwszeństwo.
